@@ -160,5 +160,13 @@ class ConsoleLog {
     func stopCapturing() {
         consoleLogger.stopCapturing()
     }
+
+    /// Deletes Documents/ConsoleLogs to reclaim space from unbounded console_*.log files.
+    static func purgeConsoleLogsDirectory() {
+        let docsDir = FileManager.default.documentsDirectory
+        let consoleLogsDir = docsDir.appendingPathComponent(CONSOLE_LOGS_DIRECTORY)
+        guard FileManager.default.fileExists(atPath: consoleLogsDir.path) else { return }
+        try? FileManager.default.removeItem(at: consoleLogsDir)
+    }
 }
 
