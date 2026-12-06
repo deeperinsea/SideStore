@@ -53,13 +53,13 @@ struct DeveloperOptionsView: View {
             VStack(alignment: .leading, spacing: 24) {
                 // Section 1: Logging & Diagnostics
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("LOGGING & DIAGNOSTICS")
+                    Text("日志与诊断")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundColor(Color.white.opacity(0.6))
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
-                        toggleRow(title: "Disable URL Response Caching", isOn: Binding(
+                        toggleRow(title: "禁用 URL 响应缓存", isOn: Binding(
                             get: { responseCachingDisabled },
                             set: { newValue in
                                 responseCachingDisabled = newValue
@@ -69,7 +69,7 @@ struct DeveloperOptionsView: View {
                         
                         divider
                         
-                        toggleRow(title: "Console File Logging", isOn: Binding(
+                        toggleRow(title: "控制台文件日志", isOn: Binding(
                             get: { isConsoleFileLoggingEnabled },
                             set: { newValue in
                                 isConsoleFileLoggingEnabled = newValue
@@ -87,7 +87,7 @@ struct DeveloperOptionsView: View {
                         
                         divider
                         
-                        toggleRow(title: "Rotate Logs on Startup", isOn: Binding(
+                        toggleRow(title: "启动时轮换日志", isOn: Binding(
                             get: { isRotateLogsOnStartupEnabled },
                             set: { newValue in
                                 isRotateLogsOnStartupEnabled = newValue
@@ -101,7 +101,7 @@ struct DeveloperOptionsView: View {
                         
                         divider
                         
-                        toggleRow(title: "SideStore Verbose Logging", isOn: Binding(
+                        toggleRow(title: "SideStore 详细日志", isOn: Binding(
                             get: { isSideStoreVerboseLoggingEnabled },
                             set: { newValue in
                                 isSideStoreVerboseLoggingEnabled = newValue
@@ -127,7 +127,7 @@ struct DeveloperOptionsView: View {
                         
                         divider
                         
-                        toggleRow(title: "SideSign Verbose Logging", isOn: Binding(
+                        toggleRow(title: "SideSign 详细日志", isOn: Binding(
                             get: { isSideSignVerboseLoggingEnabled },
                             set: { newValue in
                                 isSideSignVerboseLoggingEnabled = newValue
@@ -138,7 +138,7 @@ struct DeveloperOptionsView: View {
                         
                         divider
                         
-                        toggleRow(title: "Minimuxer Verbose Logging", isOn: Binding(
+                        toggleRow(title: "Minimuxer 详细日志", isOn: Binding(
                             get: { isMinimuxerVerboseLoggingEnabled },
                             set: { newValue in
                                 isMinimuxerVerboseLoggingEnabled = newValue
@@ -149,7 +149,7 @@ struct DeveloperOptionsView: View {
                         
                         divider
                         
-                        toggleRow(title: "Operations Verbose Logging", isOn: Binding(
+                        toggleRow(title: "操作详细日志", isOn: Binding(
                             get: { isVerboseOperationsLoggingEnabled },
                             set: { newValue in
                                 isVerboseOperationsLoggingEnabled = newValue
@@ -657,7 +657,7 @@ struct DeveloperOptionsView: View {
             .padding(.bottom, 32)
         }
         .background(Color(uiColor: .settingsBackground).ignoresSafeArea())
-        .navigationTitle("Developer Options")
+        .navigationTitle("开发者选项")
         #if !os(tvOS)
         .navigationBarTitleDisplayMode(.large)
         #endif
