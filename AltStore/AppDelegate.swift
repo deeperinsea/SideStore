@@ -97,10 +97,14 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
             return "|\(left)\(text)\(right)|"
         }
 
-        // register console logging and start capturing
+        // Console file logging is opt-in. Default off to prevent ConsoleLogs from
+        // growing without bound when refresh loops keep the process alive.
+        ConsoleLog.purgeConsoleLogsDirectory()
         let suffixFormat: SuffixFormat = UserDefaults.standard.isRotateLogsOnStartupEnabled ? .timestamp : .none
         consoleLog.updateConfiguration(baseName: "console", suffixFormat: suffixFormat, policy: .subsequent)
-        consoleLog.startCapturing()
+        if UserDefaults.standard.isConsoleFileLoggingEnabled {
+            consoleLog.startCapturing()
+        }
 
         // register crash handler
         setupCrashHandler()
@@ -110,7 +114,11 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         debugLog("===================================================")
         debugLog("|               App is Starting up                |")
         debugLog("===================================================")
-        debugLog("| Console Logger started capturing output streams |")
+        if UserDefaults.standard.isConsoleFileLoggingEnabled {
+            debugLog("| Console Logger started capturing output streams |")
+        } else {
+            debugLog("| Console file logging disabled (default)         |")
+        }
         debugLog("===================================================")
         debugLog(centerInBanner(versionString))
         debugLog("===================================================")
@@ -269,12 +277,16 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
     func applicationWillTerminate(_ application: UIApplication) {
         // Stop console logging and clean up resources
         debugLog("\n ")
-        debugLog("===================================================")
-        debugLog("| Console Logger stopped capturing output streams |")
-        debugLog("===================================================")
+        if UserDefaults.standard.isConsoleFileLoggingEnabled {
+            debugLog("===================================================")
+            debugLog("| Console Logger stopped capturing output streams |")
+            debugLog("===================================================")
+        }
         debugLog("|           App is being terminated               |")
         debugLog("===================================================")
-        consoleLog.stopCapturing()
+        if UserDefaults.standard.isConsoleFileLoggingEnabled {
+            consoleLog.stopCapturing()
+        }
     }
 }
 
