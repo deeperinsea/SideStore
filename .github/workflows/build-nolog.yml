@@ -76,10 +76,21 @@ jobs:
           path: SideStore.ipa
 
       - name: Upload Release
+        if: always() && hashFiles('SideStore.ipa') != ''
+        continue-on-error: true
         run: |
-          python3 scripts/ci/workflow.py upload-release \
-            "$RELEASE_NAME" \
-            "$CHANNEL" \
-            "$GITHUB_SHA" \
-            "$GITHUB_REPOSITORY" \
-            "$UPSTREAM_CHANNEL"
+          # Prefer the project's release helper when metadata exists; otherwise publish IPA directly.
+          if [ -f source-metadata.json ]; then
+            python3 scripts/ci/workflow.py upload-release \
+              "$RELEASE_NAME" \
+              "$CHANNEL" \
+              "$GITHUB_SHA" \
+              "$GITHUB_REPOSITORY" \
+              "$UPSTREAM_CHANNEL"
+          else
+            gh release delete "$CHANNEL" --yes || true
+            gh release create "$CHANNEL" SideStore.ipa \
+              --title "$RELEASE_NAME (nolog)" \
+              --notes "SideStore nolog build $MARKETING_VERSION ($SHORT_COMMIT). Console file logging disabled by default." \
+              --latest=false
+          fi
