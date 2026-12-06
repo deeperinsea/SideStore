@@ -184,6 +184,11 @@ public extension UserDefaults
         }
         set { self.set(newValue, forKey: #function) }
     }
+    /// When false (default), SideStore does not write Documents/ConsoleLogs/console_*.log.
+    @objc var isConsoleFileLoggingEnabled: Bool {
+        get { self.bool(forKey: #function) }
+        set { self.set(newValue, forKey: #function) }
+    }
     @objc var freeAcctAppIdDeletion: Bool {
         get { self.bool(forKey: #function) }
         set { self.set(newValue, forKey: #function) }
@@ -581,6 +586,7 @@ public extension UserDefaults
             #keyPath(UserDefaults.isMinimuxerBackendHotswapEnabled): false,
             #keyPath(UserDefaults.pairingFileEditSuppressedSHAs): [String: Bool](),
             #keyPath(UserDefaults.isRotateLogsOnStartupEnabled): true,
+            #keyPath(UserDefaults.isConsoleFileLoggingEnabled): false,
             #keyPath(UserDefaults.recreateDatabaseOnNextStart): false,
             #keyPath(UserDefaults.isCellularRefreshEnabled): false,
             #keyPath(UserDefaults.turnOffDataShortcutName): "TurnOffData",
