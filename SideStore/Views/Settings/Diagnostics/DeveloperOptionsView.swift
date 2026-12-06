@@ -30,6 +30,7 @@ struct DeveloperOptionsView: View {
     @State private var isSideSignVerboseLoggingEnabled: Bool = UserDefaults.standard.isAltSignVerboseLoggingEnabled
     @State private var isMinimuxerVerboseLoggingEnabled: Bool = UserDefaults.standard.isMinimuxerVerboseLoggingEnabled
     @State private var isRotateLogsOnStartupEnabled: Bool = UserDefaults.standard.isRotateLogsOnStartupEnabled
+    @State private var isConsoleFileLoggingEnabled: Bool = UserDefaults.standard.isConsoleFileLoggingEnabled
     @State private var recreateDatabaseOnNextStart: Bool = UserDefaults.standard.recreateDatabaseOnNextStart
     @State private var alwaysShowWireGuardConfig: Bool = UserDefaults.standard.alwaysShowWireGuardConfig
     @State private var acceptIPv6ConnectionConfig: Bool = UserDefaults.standard.acceptIPv6ConnectionConfig
@@ -63,6 +64,24 @@ struct DeveloperOptionsView: View {
                             set: { newValue in
                                 responseCachingDisabled = newValue
                                 UserDefaults.standard.responseCachingDisabled = newValue
+                            }
+                        ))
+                        
+                        divider
+                        
+                        toggleRow(title: "Console File Logging", isOn: Binding(
+                            get: { isConsoleFileLoggingEnabled },
+                            set: { newValue in
+                                isConsoleFileLoggingEnabled = newValue
+                                UserDefaults.standard.isConsoleFileLoggingEnabled = newValue
+                                if let appDelegate = UIApplication.shared.delegate as? AppDelegate {
+                                    if newValue {
+                                        appDelegate.consoleLog.startCapturing()
+                                    } else {
+                                        appDelegate.consoleLog.stopCapturing()
+                                        ConsoleLog.purgeConsoleLogsDirectory()
+                                    }
+                                }
                             }
                         ))
                         
